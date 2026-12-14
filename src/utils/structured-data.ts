@@ -24,7 +24,7 @@ export function organizationSchema(): JsonLd {
     founder: {
       '@type': 'Person',
       '@id': `${site.origin}/#hamid`,
-      name: founder.name,
+      name: founder.fullName,
       jobTitle: 'Founder',
     },
   };
@@ -92,9 +92,10 @@ export function founderPersonSchema(): JsonLd {
     '@context': 'https://schema.org',
     '@type': 'Person',
     '@id': `${site.origin}/#hamid`,
-    name: founder.name,
+    name: founder.fullName,
     jobTitle: 'Founder',
     url: `${canonicalUrl('/about/')}#founder`,
+    sameAs: [founder.portfolioUrl],
     image: new URL('/images/founder/hamid-founder-840.webp', site.origin).href,
     worksFor: { '@id': organizationId },
   };

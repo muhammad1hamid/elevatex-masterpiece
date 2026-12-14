@@ -423,6 +423,15 @@
   color: var(--color-text) !important;
   font-size: 1.0625rem;
 }
+.about-founder__portfolio a {
+  color: var(--color-gold-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.about-founder__portfolio a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
 .about-founder__note {
   display: flex;
   align-items: stretch;

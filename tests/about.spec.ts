@@ -76,8 +76,15 @@ test('complete About story, authentic founder and project evidence, metadata and
   const person = schemas.find((item) => item['@type'] === 'Person'),
     organization = schemas.find((item) => item['@type'] === 'Organization'),
     about = schemas.find((item) => item['@type'] === 'AboutPage');
-  expect(person.name).toBe('Hamid');
+  expect(person.name).toBe('Muhammad Hamid');
   expect(person.jobTitle).toBe('Founder');
+  expect(person.sameAs).toEqual(['https://itshamid.com/']);
+  expect(organization.founder.name).toBe('Muhammad Hamid');
+  const portfolio = page.getByRole('link', {
+    name: "Muhammad Hamid's independent developer portfolio",
+  });
+  await expect(portfolio).toHaveAttribute('href', 'https://itshamid.com/');
+  await expect(portfolio).toHaveAttribute('rel', 'nofollow');
   expect(person['@id']).toBe(organization.founder['@id']);
   expect(person.worksFor['@id']).toBe(organization['@id']);
   expect(about.mainEntity['@id']).toBe(organization['@id']);

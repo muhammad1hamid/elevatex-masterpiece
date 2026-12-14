@@ -1,7 +1,9 @@
 /** Founder details supplied and approved for the ElevateX site. */
 export const founder = {
   name: 'Hamid',
+  fullName: 'Muhammad Hamid',
   role: 'Founder, ElevateX',
+  portfolioUrl: 'https://itshamid.com/',
   heading: ['Built with taste.', 'Backed by execution.'],
   introduction:
     'ElevateX is built around a simple idea: combine thoughtful design, practical engineering, and AI systems that solve real business problems.',

@@ -541,7 +541,9 @@ try {
     (item) => item['@type'] === 'Organization',
   );
   const aboutFounder = aboutSchemas.find((item) => item['@type'] === 'Person');
-  assert.equal(aboutFounder.name, 'Hamid');
+  assert.equal(aboutFounder.name, 'Muhammad Hamid');
+  assert.deepEqual(aboutFounder.sameAs, ['https://itshamid.com/']);
+  assert.equal(aboutOrganization.founder.name, 'Muhammad Hamid');
   assert.equal(aboutFounder['@id'], aboutOrganization.founder['@id']);
   assert.equal(aboutFounder.worksFor['@id'], aboutOrganization['@id']);
   assert.equal(
